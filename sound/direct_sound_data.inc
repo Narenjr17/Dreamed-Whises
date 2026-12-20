@@ -9041,3 +9041,297 @@ DirectSoundWaveData_sd90_classical_whistle::
 	.align 2
 DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.incbin "sound/direct_sound_samples/sd90_enhanced_delay_shaku.bin"
+
+	.align 2
+DirectSoundWaveData_dw_aip_celesta_0::
+	.incbin "sound/direct_sound_samples/dw_aip_celesta_0.bin"
+
+	.align 2
+DirectSoundWaveData_dw_aip_celesta_1::
+	.incbin "sound/direct_sound_samples/dw_aip_celesta_1.bin"
+
+	.align 2
+DirectSoundWaveData_dw_aip_celesta_2::
+	.incbin "sound/direct_sound_samples/dw_aip_celesta_2.bin"
+
+	.align 2
+DirectSoundWaveData_dw_aip_choir_0::
+	.incbin "sound/direct_sound_samples/dw_aip_choir_0.bin"
+
+	.align 2
+DirectSoundWaveData_dw_aip_choir_1::
+	.incbin "sound/direct_sound_samples/dw_aip_choir_1.bin"
+
+@ Dreamed Wishes: samples de la canción de Mundo Distorsión (ROM Fire Red)
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_00::
+	.incbin "sound/direct_sound_samples/dw_md_sample_00.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_01::
+	.incbin "sound/direct_sound_samples/dw_md_sample_01.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_02::
+	.incbin "sound/direct_sound_samples/dw_md_sample_02.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_03::
+	.incbin "sound/direct_sound_samples/dw_md_sample_03.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_04::
+	.incbin "sound/direct_sound_samples/dw_md_sample_04.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_05::
+	.incbin "sound/direct_sound_samples/dw_md_sample_05.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_06::
+	.incbin "sound/direct_sound_samples/dw_md_sample_06.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_07::
+	.incbin "sound/direct_sound_samples/dw_md_sample_07.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_08::
+	.incbin "sound/direct_sound_samples/dw_md_sample_08.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_09::
+	.incbin "sound/direct_sound_samples/dw_md_sample_09.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_10::
+	.incbin "sound/direct_sound_samples/dw_md_sample_10.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_11::
+	.incbin "sound/direct_sound_samples/dw_md_sample_11.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_12::
+	.incbin "sound/direct_sound_samples/dw_md_sample_12.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_13::
+	.incbin "sound/direct_sound_samples/dw_md_sample_13.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_14::
+	.incbin "sound/direct_sound_samples/dw_md_sample_14.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_15::
+	.incbin "sound/direct_sound_samples/dw_md_sample_15.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_16::
+	.incbin "sound/direct_sound_samples/dw_md_sample_16.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_17::
+	.incbin "sound/direct_sound_samples/dw_md_sample_17.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_18::
+	.incbin "sound/direct_sound_samples/dw_md_sample_18.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_19::
+	.incbin "sound/direct_sound_samples/dw_md_sample_19.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_20::
+	.incbin "sound/direct_sound_samples/dw_md_sample_20.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_21::
+	.incbin "sound/direct_sound_samples/dw_md_sample_21.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_22::
+	.incbin "sound/direct_sound_samples/dw_md_sample_22.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_23::
+	.incbin "sound/direct_sound_samples/dw_md_sample_23.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_24::
+	.incbin "sound/direct_sound_samples/dw_md_sample_24.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_25::
+	.incbin "sound/direct_sound_samples/dw_md_sample_25.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_26::
+	.incbin "sound/direct_sound_samples/dw_md_sample_26.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_27::
+	.incbin "sound/direct_sound_samples/dw_md_sample_27.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_28::
+	.incbin "sound/direct_sound_samples/dw_md_sample_28.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_29::
+	.incbin "sound/direct_sound_samples/dw_md_sample_29.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_31::
+	.incbin "sound/direct_sound_samples/dw_md_sample_31.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_32::
+	.incbin "sound/direct_sound_samples/dw_md_sample_32.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_33::
+	.incbin "sound/direct_sound_samples/dw_md_sample_33.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_34::
+	.incbin "sound/direct_sound_samples/dw_md_sample_34.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_35::
+	.incbin "sound/direct_sound_samples/dw_md_sample_35.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_36::
+	.incbin "sound/direct_sound_samples/dw_md_sample_36.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_37::
+	.incbin "sound/direct_sound_samples/dw_md_sample_37.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_38::
+	.incbin "sound/direct_sound_samples/dw_md_sample_38.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_39::
+	.incbin "sound/direct_sound_samples/dw_md_sample_39.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_40::
+	.incbin "sound/direct_sound_samples/dw_md_sample_40.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_41::
+	.incbin "sound/direct_sound_samples/dw_md_sample_41.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_42::
+	.incbin "sound/direct_sound_samples/dw_md_sample_42.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_43::
+	.incbin "sound/direct_sound_samples/dw_md_sample_43.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_44::
+	.incbin "sound/direct_sound_samples/dw_md_sample_44.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_45::
+	.incbin "sound/direct_sound_samples/dw_md_sample_45.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_46::
+	.incbin "sound/direct_sound_samples/dw_md_sample_46.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_47::
+	.incbin "sound/direct_sound_samples/dw_md_sample_47.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_48::
+	.incbin "sound/direct_sound_samples/dw_md_sample_48.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_49::
+	.incbin "sound/direct_sound_samples/dw_md_sample_49.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_50::
+	.incbin "sound/direct_sound_samples/dw_md_sample_50.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_51::
+	.incbin "sound/direct_sound_samples/dw_md_sample_51.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_52::
+	.incbin "sound/direct_sound_samples/dw_md_sample_52.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_53::
+	.incbin "sound/direct_sound_samples/dw_md_sample_53.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_54::
+	.incbin "sound/direct_sound_samples/dw_md_sample_54.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_55::
+	.incbin "sound/direct_sound_samples/dw_md_sample_55.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_56::
+	.incbin "sound/direct_sound_samples/dw_md_sample_56.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_57::
+	.incbin "sound/direct_sound_samples/dw_md_sample_57.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_58::
+	.incbin "sound/direct_sound_samples/dw_md_sample_58.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_59::
+	.incbin "sound/direct_sound_samples/dw_md_sample_59.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_60::
+	.incbin "sound/direct_sound_samples/dw_md_sample_60.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_61::
+	.incbin "sound/direct_sound_samples/dw_md_sample_61.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_62::
+	.incbin "sound/direct_sound_samples/dw_md_sample_62.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_63::
+	.incbin "sound/direct_sound_samples/dw_md_sample_63.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_64::
+	.incbin "sound/direct_sound_samples/dw_md_sample_64.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_65::
+	.incbin "sound/direct_sound_samples/dw_md_sample_65.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_66::
+	.incbin "sound/direct_sound_samples/dw_md_sample_66.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_67::
+	.incbin "sound/direct_sound_samples/dw_md_sample_67.bin"
+
+	.align 2
+DirectSoundWaveData_dw_md_sample_68::
+	.incbin "sound/direct_sound_samples/dw_md_sample_68.bin"

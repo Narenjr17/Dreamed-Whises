@@ -33,3 +33,90 @@ keysplit tuba, 24
 keysplit french_horn, 36
 	split 0, 66
 	split 1, 108
+
+@ Dreamed Wishes: All-Instrument Patch (Fire Red) key splits
+keysplit dw_celesta, 0
+	split 0, 83
+	split 1, 89
+	split 2, 90
+	split 3, 99
+	split 4, 103
+	split 5, 128
+
+keysplit dw_choir, 0
+	split 0, 65
+	split 1, 86
+	split 2, 88
+	split 3, 89
+	split 4, 128
+
+@ Dreamed Wishes: key splits de la canción de Mundo Distorsión (ROM Fire Red)
+keysplit dw_md_v6, 0
+	split 0, 7
+	split 8, 8
+	split 0, 68
+	split 1, 80
+	split 2, 128
+
+keysplit dw_md_v8, 0
+	split 0, 7
+	split 8, 8
+	split 0, 72
+	split 1, 128
+
+keysplit dw_md_v9, 0
+	split 0, 7
+	split 8, 8
+	split 0, 68
+	split 1, 128
+
+keysplit dw_md_v23, 0
+	split 0, 7
+	split 8, 8
+	split 0, 66
+	split 1, 75
+	split 2, 84
+	split 3, 128
+
+keysplit dw_md_v24, 0
+	split 0, 7
+	split 8, 8
+	split 0, 70
+	split 1, 78
+	split 2, 128
+
+keysplit dw_md_v25, 0
+	split 0, 7
+	split 8, 8
+	split 0, 49
+	split 1, 58
+	split 2, 128
+
+keysplit dw_md_v32, 0
+	split 0, 7
+	split 8, 8
+	split 0, 54
+	split 1, 63
+	split 2, 128
+
+keysplit dw_md_v33, 0
+	split 0, 7
+	split 8, 8
+	split 0, 70
+	split 1, 77
+	split 2, 128
+
+keysplit dw_md_v35, 0
+	split 0, 7
+	split 8, 8
+	split 0, 66
+	split 1, 75
+	split 2, 82
+	split 3, 128
+
+keysplit dw_md_v36, 0
+	split 0, 7
+	split 8, 8
+	split 0, 46
+	split 1, 54
+	split 2, 128

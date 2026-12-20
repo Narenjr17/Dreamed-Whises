@@ -1091,6 +1091,16 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
+            if (NEW_GAME_SKIP_INTRO)
+            {
+                // Skip Birch's speech: default gender and a preset name, then start the game.
+                gSaveBlock2Ptr->playerGender = MALE;
+                NewGameBirchSpeech_SetDefaultPlayerName(Random() % NUM_PRESET_NAMES);
+                FreeAllWindowBuffers();
+                SetMainCallback2(CB2_NewGame);
+                DestroyTask(taskId);
+                return;
+            }
             gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
             break;
         case ACTION_CONTINUE:

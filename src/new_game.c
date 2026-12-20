@@ -137,6 +137,8 @@ static void WarpToTruck(void)
 {
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
+    else if (NEW_GAME_SKIP_INTRO)
+        SetWarpDestination(MAP_GROUP(MAP_MUNDO_DISTORSION), MAP_NUM(MAP_MUNDO_DISTORSION), WARP_ID_NONE, 14, 15);
     else
         SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
     WarpIntoMap();

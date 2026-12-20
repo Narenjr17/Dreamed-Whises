@@ -2033,6 +2033,10 @@ extern const u8 gBattleInterface_BallDisplayGfx[];
 extern const u16 gBattleInterface_BallStatusBarPal[];
 extern const u16 gBattleInterface_BallDisplayPal[];
 extern const u8 gHealthboxElementsGfxTable[][32];
+extern const u32 gDwHpboxNameFontGfx[];
+extern const u32 gDwHpboxBigNumsGfx[];
+extern const u32 gDwHpboxAilmentsSinglesGfx[];
+extern const u32 gDwHpboxAilmentsDoublesGfx[];
 
 extern const u16 gNamingScreenMenu_Pal[6][16];
 extern const u32 gNamingScreenMenu_Gfx[];

@@ -210,6 +210,18 @@ const u16 gMetatileAttributes_MysteryEventsHouse[] = INCBIN_U16("data/tilesets/s
 const u16 gMetatiles_UnionRoom[] = INCBIN_U16("data/tilesets/secondary/union_room/metatiles.bin");
 const u16 gMetatileAttributes_UnionRoom[] = INCBIN_U16("data/tilesets/secondary/union_room/metatile_attributes.bin");
 
+const u16 gMetatiles_DwBuilding[] = INCBIN_U16("data/tilesets/primary/dw_building/metatiles.bin");
+const u16 gMetatileAttributes_DwBuilding[] = INCBIN_U16("data/tilesets/primary/dw_building/metatile_attributes.bin");
+
+const u16 gMetatiles_DwCabana[] = INCBIN_U16("data/tilesets/secondary/dw_cabana/metatiles.bin");
+const u16 gMetatileAttributes_DwCabana[] = INCBIN_U16("data/tilesets/secondary/dw_cabana/metatile_attributes.bin");
+
+const u16 gMetatiles_DwPueblo[] = INCBIN_U16("data/tilesets/secondary/dw_pueblo/metatiles.bin");
+const u16 gMetatileAttributes_DwPueblo[] = INCBIN_U16("data/tilesets/secondary/dw_pueblo/metatile_attributes.bin");
+
+const u16 gMetatiles_MundoDistorsion[] = INCBIN_U16("data/tilesets/secondary/mundo_distorsion/metatiles.bin");
+const u16 gMetatileAttributes_MundoDistorsion[] = INCBIN_U16("data/tilesets/secondary/mundo_distorsion/metatile_attributes.bin");
+
 #else
 
 const u16 gMetatiles_Building_Frlg[] = INCBIN_U16("data/tilesets/primary/building_frlg/metatiles.bin");

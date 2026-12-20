@@ -1014,3 +1014,174 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+
+LittlerootTown_EventScript_TimeGreeter::
+	lock
+	faceplayer
+	gettimeofday
+	call_if_eq VAR_0x8000, TIME_MORNING, LittlerootTown_EventScript_TimeGreeterMorning
+	call_if_eq VAR_0x8000, TIME_DAY, LittlerootTown_EventScript_TimeGreeterDay
+	call_if_eq VAR_0x8000, TIME_EVENING, LittlerootTown_EventScript_TimeGreeterEvening
+	call_if_eq VAR_0x8000, TIME_NIGHT, LittlerootTown_EventScript_TimeGreeterNight
+	gettime
+	buffernumberstring STR_VAR_1, VAR_0x8000
+	buffernumberstring STR_VAR_2, VAR_0x8001
+	goto_if_lt VAR_0x8001, 10, LittlerootTown_EventScript_TimeGreeterLeadingZero
+	msgbox LittlerootTown_Text_TimeGreeterClock, MSGBOX_DEFAULT
+	goto LittlerootTown_EventScript_TimeGreeterTimeOfDay
+
+LittlerootTown_EventScript_TimeGreeterLeadingZero::
+	msgbox LittlerootTown_Text_TimeGreeterClockZero, MSGBOX_DEFAULT
+	goto LittlerootTown_EventScript_TimeGreeterTimeOfDay
+
+LittlerootTown_EventScript_TimeGreeterTimeOfDay::
+	msgbox LittlerootTown_Text_TimeGreeterTimeOfDayAsk, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, LittlerootTown_Text_TodMorning, LittlerootTown_Text_TodDay, LittlerootTown_Text_TodEvening, LittlerootTown_Text_TodNight, LittlerootTown_Text_TodRealClock
+	switch VAR_RESULT
+	case 0, LittlerootTown_EventScript_TimeGreeterSetMorning
+	case 1, LittlerootTown_EventScript_TimeGreeterSetDay
+	case 2, LittlerootTown_EventScript_TimeGreeterSetEvening
+	case 3, LittlerootTown_EventScript_TimeGreeterSetNight
+	case 4, LittlerootTown_EventScript_TimeGreeterSetRealClock
+	goto LittlerootTown_EventScript_TimeGreeterOutfit
+
+LittlerootTown_EventScript_TimeGreeterSetMorning::
+	setvar VAR_TIME_OF_DAY_OVERRIDE, TIME_MORNING + 1
+	goto LittlerootTown_EventScript_TimeGreeterTimeChanged
+
+LittlerootTown_EventScript_TimeGreeterSetDay::
+	setvar VAR_TIME_OF_DAY_OVERRIDE, TIME_DAY + 1
+	goto LittlerootTown_EventScript_TimeGreeterTimeChanged
+
+LittlerootTown_EventScript_TimeGreeterSetEvening::
+	setvar VAR_TIME_OF_DAY_OVERRIDE, TIME_EVENING + 1
+	goto LittlerootTown_EventScript_TimeGreeterTimeChanged
+
+LittlerootTown_EventScript_TimeGreeterSetNight::
+	setvar VAR_TIME_OF_DAY_OVERRIDE, TIME_NIGHT + 1
+	goto LittlerootTown_EventScript_TimeGreeterTimeChanged
+
+LittlerootTown_EventScript_TimeGreeterSetRealClock::
+	setvar VAR_TIME_OF_DAY_OVERRIDE, 0
+	goto LittlerootTown_EventScript_TimeGreeterTimeChanged
+
+LittlerootTown_EventScript_TimeGreeterTimeChanged::
+	special RefreshTimeOfDay
+	playse SE_M_MORNING_SUN
+	waitse
+	msgbox LittlerootTown_Text_TimeGreeterTimeChanged, MSGBOX_DEFAULT
+	goto LittlerootTown_EventScript_TimeGreeterOutfit
+
+LittlerootTown_EventScript_TimeGreeterOutfit::
+	goto_if_ne VAR_PLAYER_GFX_OVERRIDE, 0, LittlerootTown_EventScript_TimeGreeterOutfitRestore
+	msgbox LittlerootTown_Text_TimeGreeterOutfitAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_EventScript_TimeGreeterOutfitDecline
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, LittlerootTown_EventScript_TimeGreeterOutfitSetMale
+	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_EventScript_TimeGreeterOutfitSetFemale
+	special UpdatePlayerAvatarGfx
+	playse SE_M_TELEPORT
+	msgbox LittlerootTown_Text_TimeGreeterOutfitDone, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_TimeGreeterOutfitSetMale::
+	setvar VAR_PLAYER_GFX_OVERRIDE, OBJ_EVENT_GFX_RIVAL_MAY_NORMAL
+	return
+
+LittlerootTown_EventScript_TimeGreeterOutfitSetFemale::
+	setvar VAR_PLAYER_GFX_OVERRIDE, OBJ_EVENT_GFX_RIVAL_BRENDAN_NORMAL
+	return
+
+LittlerootTown_EventScript_TimeGreeterOutfitRestore::
+	msgbox LittlerootTown_Text_TimeGreeterOutfitAskRestore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_EventScript_TimeGreeterOutfitDecline
+	setvar VAR_PLAYER_GFX_OVERRIDE, 0
+	special UpdatePlayerAvatarGfx
+	playse SE_M_TELEPORT
+	msgbox LittlerootTown_Text_TimeGreeterOutfitRestored, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_TimeGreeterOutfitDecline::
+	msgbox LittlerootTown_Text_TimeGreeterOutfitDecline, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_EventScript_TimeGreeterMorning::
+	msgbox LittlerootTown_Text_TimeGreeterMorning, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_EventScript_TimeGreeterDay::
+	msgbox LittlerootTown_Text_TimeGreeterDay, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_EventScript_TimeGreeterEvening::
+	msgbox LittlerootTown_Text_TimeGreeterEvening, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_EventScript_TimeGreeterNight::
+	msgbox LittlerootTown_Text_TimeGreeterNight, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_Text_TimeGreeterMorning:
+	.string "¡Buenos días, {PLAYER}!$"
+
+LittlerootTown_Text_TimeGreeterDay:
+	.string "¡Buenas tardes, {PLAYER}!$"
+
+LittlerootTown_Text_TimeGreeterEvening:
+	.string "¡Buenas tardes, {PLAYER}!\n"
+	.string "Ya está atardeciendo.$"
+
+LittlerootTown_Text_TimeGreeterNight:
+	.string "¡Buenas noches, {PLAYER}!$"
+
+LittlerootTown_Text_TimeGreeterClock:
+	.string "Ahora mismo son las\n"
+	.string "{STR_VAR_1}:{STR_VAR_2}.$"
+
+LittlerootTown_Text_TimeGreeterClockZero:
+	.string "Ahora mismo son las\n"
+	.string "{STR_VAR_1}:0{STR_VAR_2}.$"
+
+LittlerootTown_Text_TimeGreeterOutfitAsk:
+	.string "Oye, ¿te gustaría cambiar\n"
+	.string "de aspecto?$"
+
+LittlerootTown_Text_TimeGreeterOutfitDone:
+	.string "¡Listo! Ahora te ves\n"
+	.string "totalmente distinto.$"
+
+LittlerootTown_Text_TimeGreeterOutfitAskRestore:
+	.string "¿Quieres volver a tu\n"
+	.string "aspecto de siempre?$"
+
+LittlerootTown_Text_TimeGreeterOutfitRestored:
+	.string "¡Listo! Ya eres tú\n"
+	.string "de nuevo.$"
+
+LittlerootTown_Text_TimeGreeterOutfitDecline:
+	.string "Bueno, ¡como quieras!$"
+
+LittlerootTown_Text_TimeGreeterTimeOfDayAsk:
+	.string "¿Qué momento del día quieres\n"
+	.string "que sea?$"
+
+LittlerootTown_Text_TodMorning:
+	.string "Mañana$"
+
+LittlerootTown_Text_TodDay:
+	.string "Día$"
+
+LittlerootTown_Text_TodEvening:
+	.string "Tarde$"
+
+LittlerootTown_Text_TodNight:
+	.string "Noche$"
+
+LittlerootTown_Text_TodRealClock:
+	.string "Reloj real$"
+
+LittlerootTown_Text_TimeGreeterTimeChanged:
+	.string "¡Listo! El cielo ha cambiado.$"

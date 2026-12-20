@@ -87,4 +87,8 @@
 // Naming Screen
 #define AUTO_LOWERCASE_KEYBOARD      GEN_LATEST  // Starting in GEN_6, after entering the first uppercase character, the keyboard switches to lowercase letters.
 
+// Dreamed Wishes: New Game skips Professor Birch's intro (default male player with a preset name)
+// and starts in MAP_MUNDO_DISTORSION instead of the moving truck.
+#define NEW_GAME_SKIP_INTRO TRUE
+
 #endif // GUARD_CONFIG_GENERAL_H

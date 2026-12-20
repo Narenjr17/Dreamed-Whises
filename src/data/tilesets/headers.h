@@ -38,7 +38,7 @@ const struct Tileset gTileset_General =
     .palettes = gTilesetPalettes_General,
     .metatiles = gMetatiles_General,
     .metatileAttributes = gMetatileAttributes_General,
-    .callback = InitTilesetAnim_General,
+    .callback = NULL, // Tileset de Dreamed Wishes: las animaciones de Emerald no coinciden con estos tiles
 };
 
 const struct Tileset gTileset_Petalburg =
@@ -830,6 +830,50 @@ const struct Tileset gTileset_UnionRoom =
     .palettes = gTilesetPalettes_UnionRoom,
     .metatiles = gMetatiles_UnionRoom,
     .metatileAttributes = gMetatileAttributes_UnionRoom,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DwBuilding =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_DwBuilding,
+    .palettes = gTilesetPalettes_DwBuilding,
+    .metatiles = gMetatiles_DwBuilding,
+    .metatileAttributes = gMetatileAttributes_DwBuilding,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DwCabana =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DwCabana,
+    .palettes = gTilesetPalettes_DwCabana,
+    .metatiles = gMetatiles_DwCabana,
+    .metatileAttributes = gMetatileAttributes_DwCabana,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DwPueblo =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DwPueblo,
+    .palettes = gTilesetPalettes_DwPueblo,
+    .metatiles = gMetatiles_DwPueblo,
+    .metatileAttributes = gMetatileAttributes_DwPueblo,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MundoDistorsion =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MundoDistorsion,
+    .palettes = gTilesetPalettes_MundoDistorsion,
+    .metatiles = gMetatiles_MundoDistorsion,
+    .metatileAttributes = gMetatileAttributes_MundoDistorsion,
     .callback = NULL,
 };
 

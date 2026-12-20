@@ -1,5 +1,5 @@
 	.equiv TRACK_SIZE, 0x50
-	.equiv NUM_TRACKS_BGM, 10
+	.equiv NUM_TRACKS_BGM, 16 @ Dreamed Wishes: 16 tracks (max) so songs ported from the FR hack play every track
 	.equiv NUM_TRACKS_SE1, 3
 	.equiv NUM_TRACKS_SE2, 9
 	.equiv NUM_TRACKS_SE3, 1

@@ -1625,6 +1625,94 @@ const u16 gTilesetPalettes_UnionRoom[][16] =
 
 const u32 gTilesetTiles_UnionRoom[] = INCGFX_U32("data/tilesets/secondary/union_room/tiles.png", ".4bpp.fastSmol");
 
+const u32 gTilesetTiles_DwBuilding[] = INCGFX_U32("data/tilesets/primary/dw_building/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DwBuilding[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dw_building/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DwCabana[] = INCGFX_U32("data/tilesets/secondary/dw_cabana/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DwCabana[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_cabana/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DwPueblo[] = INCGFX_U32("data/tilesets/secondary/dw_pueblo/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_DwPueblo[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dw_pueblo/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_MundoDistorsion[] = INCGFX_U32("data/tilesets/secondary/mundo_distorsion/tiles.png", ".4bpp.fastSmol");
+
+const u16 gTilesetPalettes_MundoDistorsion[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/mundo_distorsion/palettes/15.pal", ".gbapal"),
+};
+
 #else
 
 const u32 gTilesetTiles_Building_Frlg[] = INCGFX_U32("data/tilesets/primary/building_frlg/tiles.png", ".4bpp.smol");

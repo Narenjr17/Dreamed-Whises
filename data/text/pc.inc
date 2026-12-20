@@ -1,11 +1,11 @@
 Text_BootUpPC:
-	.string "{PLAYER} booted up the PC.$"
+	.string "{PLAYER} Encendido el PC.$"
 
 gText_WhichPCShouldBeAccessed::
 	.string "Which PC should be accessed?$"
 
 gText_AccessedSomeonesPC::
-	.string "Accessed SOMEONE'S PC.$"
+	.string "Accedio SOMEONE'S PC.$"
 
 gText_StorageSystemOpened::
 	.string "POKéMON Storage System opened.$"

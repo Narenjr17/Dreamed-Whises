@@ -595,6 +595,197 @@ static const union TextColor sHealthBoxTextColor =
 #define hBar_HealthBoxSpriteId      data[5]
 #define hBar_Data6                  data[6]
 
+// ---------------------------------------------------------------------------
+// Dreamed Wishes: healthbox estilo "Pokémon Silvery Moon" (community-hack-hpbox).
+// Port en C de src/hpbox/hp_draw.c; las posiciones de tiles salen del código
+// compilado del hack (nombre+género, nivel, PS grandes y estado).
+// ---------------------------------------------------------------------------
+#define DW_NAME_TILE_PLAYER             10
+#define DW_NAME_TILE_OPPONENT           9
+#define DW_LEVEL_TILE_SINGLES_PLAYER    74
+#define DW_LEVEL_TILE_DOUBLES_PLAYER    42
+#define DW_LEVEL_TILE_OPPONENT          40
+#define DW_HP_TILE_FIRST                29 // "!!!/!!!": PS actuales terminan en 31, la barra en 32
+#define DW_HP_TILE_SLASH                32
+#define DW_AILMENT_TILE_SINGLES_PLAYER  26
+#define DW_AILMENT_TILE_DOUBLES_PLAYER  17
+#define DW_AILMENT_TILE_OPPONENT        16
+#define DW_BIGNUM_BLANK                 11 // tile vacío de bigHP_nums
+
+static EWRAM_DATA u32 sDwFontBuffer[16 * TILE_SIZE_4BPP / 4] = {0};
+
+static inline void *DwHpbox_TilePtr(u32 spriteId, u32 tile)
+{
+    return (void *)(OBJ_VRAM0 + (gSprites[spriteId].oam.tileNum + tile) * TILE_SIZE_4BPP);
+}
+
+static u32 DwHpbox_GlyphOffset(u8 c)
+{
+    u32 symbol;
+
+    if (c >= CHAR_a && c <= CHAR_z)
+        return (c - CHAR_a) * TILE_SIZE_4BPP + 1600;
+    if (c >= CHAR_A && c <= CHAR_Z)
+        return (c - CHAR_A) * TILE_SIZE_4BPP + 768;
+    if (c >= CHAR_0 && c <= CHAR_9)
+        return (c - CHAR_0) * TILE_SIZE_4BPP;
+
+    switch (c)
+    {
+    case CHAR_QUESTION_MARK:   symbol = 3;  break;
+    case CHAR_HYPHEN:          symbol = 4;  break;
+    case CHAR_PERIOD:          symbol = 5;  break;
+    case CHAR_SLASH:           symbol = 6;  break;
+    case CHAR_DBL_QUOTE_LEFT:  symbol = 7;  break;
+    case CHAR_DBL_QUOTE_RIGHT: symbol = 8;  break;
+    case CHAR_SGL_QUOTE_LEFT:  symbol = 9;  break;
+    case CHAR_SGL_QUOTE_RIGHT: symbol = 10; break;
+    case CHAR_ELLIPSIS:        symbol = 11; break;
+    case CHAR_COMMA:           symbol = 12; break;
+    case CHAR_MALE:            symbol = 13; break;
+    case CHAR_FEMALE:          symbol = 14; break;
+    default:                   symbol = 1;  break; // espacio (y cualquier carácter sin glifo)
+    }
+    return (symbol + 9) * TILE_SIZE_4BPP;
+}
+
+static u32 DwHpbox_GlyphWidth(const u8 *glyph)
+{
+    u32 x, y, width = 0;
+
+    for (y = 0; y < 8; y++)
+    {
+        for (x = width; x < 8; x++)
+        {
+            u8 byte = glyph[y * 4 + x / 2];
+            if (((x & 1) ? (byte >> 4) : (byte & 0xF)) != 0)
+                width = x + 1;
+        }
+    }
+    return width;
+}
+
+// Ancho en píxeles de un texto con la fuente con contorno (las letras comparten la columna del contorno).
+static u32 DwHpbox_TextWidth(const u8 *str)
+{
+    const u8 *font = (const u8 *)gDwHpboxNameFontGfx;
+    u32 x = 0;
+
+    for (; *str != EOS; str++)
+    {
+        u32 w = DwHpbox_GlyphWidth(&font[DwHpbox_GlyphOffset(*str)]);
+        x += (w == 0) ? 3 : w - 1;
+    }
+    return x + 1;
+}
+
+// Fuente con contorno de Silvery Moon con espaciado proporcional: cada letra ocupa su ancho real y
+// comparte con la siguiente la columna del contorno. Se compone en un búfer y se copia a VRAM.
+static void DwHpbox_DrawOutlined(u32 spriteId, u32 tile, const u8 *str, u32 numTiles)
+{
+    const u8 *font = (const u8 *)gDwHpboxNameFontGfx;
+    u8 *buf = (u8 *)sDwFontBuffer;
+    u32 x = 0, maxWidth = numTiles * 8;
+
+    memset(sDwFontBuffer, 0, sizeof(sDwFontBuffer));
+    for (; *str != EOS; str++)
+    {
+        const u8 *glyph = &font[DwHpbox_GlyphOffset(*str)];
+        u32 w = DwHpbox_GlyphWidth(glyph), gx, y;
+
+        if (w == 0) // espacio
+        {
+            x += 3;
+            continue;
+        }
+        if (x + w > maxWidth)
+            break;
+
+        for (y = 0; y < 8; y++)
+        {
+            for (gx = 0; gx < w; gx++)
+            {
+                u8 src = glyph[y * 4 + gx / 2];
+                u32 color = (gx & 1) ? (src >> 4) : (src & 0xF);
+                u32 px = x + gx;
+                u8 *dst = &buf[(px / 8) * TILE_SIZE_4BPP + y * 4 + (px % 8) / 2];
+                u32 old = (px & 1) ? (*dst >> 4) : (*dst & 0xF);
+
+                // El relleno de una letra tiene prioridad sobre el contorno de la anterior.
+                if (color == 0 || (old != 0 && color == 1))
+                    continue;
+                if (px & 1)
+                    *dst = (*dst & 0x0F) | (color << 4);
+                else
+                    *dst = (*dst & 0xF0) | color;
+            }
+        }
+        x += w - 1;
+    }
+    CpuCopy32(sDwFontBuffer, DwHpbox_TilePtr(spriteId, tile), numTiles * TILE_SIZE_4BPP);
+}
+
+// Números grandes de PS; al pasar la columna 7 continúan en el sprite derecho (+64 tiles).
+static void DwHpbox_DrawBigNums(u32 spriteId, u32 startTile, const u8 *str)
+{
+    u32 row = startTile / 8, col = startTile % 8;
+
+    for (; *str != EOS; str++, col++)
+    {
+        u32 glyph, tile;
+
+        if (*str == CHAR_SLASH)
+            glyph = 0;
+        else if (*str >= CHAR_0 && *str <= CHAR_9)
+            glyph = *str - CHAR_0 + 1;
+        else
+            glyph = DW_BIGNUM_BLANK;
+
+        tile = (col < 8) ? (row * 8 + col) : (64 + row * 8 + (col - 8));
+        CpuCopy32(&gDwHpboxBigNumsGfx[glyph * TILE_SIZE_4BPP / 4], DwHpbox_TilePtr(spriteId, tile), TILE_SIZE_4BPP);
+    }
+}
+
+static void DwHpbox_DrawHp(u32 spriteId, s32 currHp, s32 maxHp)
+{
+    static const u8 sBlank[] = {CHAR_EXCL_MARK, CHAR_EXCL_MARK, CHAR_EXCL_MARK, CHAR_SLASH, CHAR_EXCL_MARK, CHAR_EXCL_MARK, CHAR_EXCL_MARK, EOS};
+    u8 text[2 * 3 + 2], *ptr;
+    u32 len;
+
+    currHp = min(max(currHp, 0), 999);
+    maxHp = min(max(maxHp, 0), 999);
+
+    DwHpbox_DrawBigNums(spriteId, DW_HP_TILE_FIRST, sBlank);
+    ptr = ConvertIntToDecimalStringN(text, currHp, STR_CONV_MODE_LEFT_ALIGN, 3);
+    len = ptr - text;
+    *ptr++ = CHAR_SLASH;
+    ConvertIntToDecimalStringN(ptr, maxHp, STR_CONV_MODE_LEFT_ALIGN, 3);
+    DwHpbox_DrawBigNums(spriteId, DW_HP_TILE_SLASH - len, text);
+}
+
+static void DwHpbox_DrawAilment(u32 spriteId, u32 tile, u32 status, bool32 smallGfx)
+{
+    const u32 *src = smallGfx ? gDwHpboxAilmentsDoublesGfx : gDwHpboxAilmentsSinglesGfx;
+    u32 id;
+
+    if (status & STATUS1_TOXIC_POISON)
+        id = 15;
+    else if (status & STATUS1_POISON)
+        id = 0;
+    else if (status & STATUS1_PARALYSIS)
+        id = 3;
+    else if (status & STATUS1_SLEEP)
+        id = 6;
+    else if (status & (STATUS1_FREEZE | STATUS1_FROSTBITE))
+        id = 9;
+    else if (status & STATUS1_BURN)
+        id = 12;
+    else
+        id = 18; // vacío
+
+    CpuCopy32(&src[id * TILE_SIZE_4BPP / 4], DwHpbox_TilePtr(spriteId, tile), 3 * TILE_SIZE_4BPP);
+}
+
 // This function is here to cover a specific case - one player's mon in a 2 vs 1 double battle. In this scenario - display singles layout.
 // The same goes for a 2 vs 1 where opponent has only one Pokémon.
 enum BattleCoordTypes GetBattlerCoordsIndex(enum BattlerId battler)
@@ -843,13 +1034,13 @@ static const s16 sBattlerHealthboxCoords[BATTLE_COORDS_COUNT][MAX_BATTLERS_COUNT
     [BATTLE_COORDS_SINGLES] =
     {
         [B_POSITION_PLAYER_LEFT]   = { 158, 88 },
-        [B_POSITION_OPPONENT_LEFT] = { 44,  (B_HP_PERCENTAGE_DISPLAY ? 22 : 30)},
+        [B_POSITION_OPPONENT_LEFT] = { 32,  (B_HP_PERCENTAGE_DISPLAY ? 22 : 30)}, // DW: x=32 como Silvery Moon
     },
     [BATTLE_COORDS_DOUBLES] =
     {
         [B_POSITION_PLAYER_LEFT]    = { 159, 76 },
         [B_POSITION_PLAYER_RIGHT]   = { 171, 101 },
-        [B_POSITION_OPPONENT_LEFT]  = { 44,  19 },
+        [B_POSITION_OPPONENT_LEFT]  = { 32,  19 }, // DW: x=32 como Silvery Moon
         [B_POSITION_OPPONENT_RIGHT] = { 32,  44 },
     },
 };
@@ -891,6 +1082,22 @@ static void UpdateLvlInHealthbox(u8 healthboxSpriteId, u8 lvl)
 
         ConvertIntToDecimalStringN(text + 2, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
         UpdateIndicatorVisibilityAndType(healthboxSpriteId, TRUE);
+    }
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
+    {
+        // DW: el "Lv" ya está dibujado en el gráfico; solo se escriben los números.
+        u32 tile;
+
+        ConvertIntToDecimalStringN(text, lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
+        if (!IsOnPlayerSide(battler))
+            tile = DW_LEVEL_TILE_OPPONENT;
+        else if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES)
+            tile = DW_LEVEL_TILE_SINGLES_PLAYER;
+        else
+            tile = DW_LEVEL_TILE_DOUBLES_PLAYER;
+        DwHpbox_DrawOutlined(healthboxSpriteId, tile, text, 3);
+        return;
     }
 
     u32 width = GetStringWidth(FONT_SMALL, text, 0);
@@ -1089,7 +1296,10 @@ void UpdateHpTextInHealthbox(u32 healthboxSpriteId, u32 maxOrCurrent, s16 currHp
     {
         if (IsOnPlayerSide(battler)) // Player
         {
-            PrintHpOnHealthbox(healthboxSpriteId, currHp, maxHp, HEALTHBOX_BG_INDEX, 0, 16);
+            if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+                PrintHpOnHealthbox(healthboxSpriteId, currHp, maxHp, HEALTHBOX_BG_INDEX, 0, 16);
+            else
+                DwHpbox_DrawHp(healthboxSpriteId, currHp, maxHp); // DW
         }
         else // Opponent
         {
@@ -1811,6 +2021,28 @@ void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
         break;
     }
 
+    if (!(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
+    {
+        // DW: nombre con contorno y el género pegado; siempre un número par de letras.
+        u32 len = StringLength(nickname);
+        u32 tile = IsOnPlayerSide(gSprites[healthboxSpriteId].hMain_Battler) ? DW_NAME_TILE_PLAYER : DW_NAME_TILE_OPPONENT;
+        u8 *text = gDisplayedStringBattle;
+
+        StringCopy(text, nickname);
+        if (gender == MON_MALE || gender == MON_FEMALE)
+        {
+            text[len++] = CHAR_SPACE;
+            text[len++] = (gender == MON_MALE) ? CHAR_MALE : CHAR_FEMALE;
+            text[len] = EOS;
+        }
+        CpuFill32(0, DwHpbox_TilePtr(healthboxSpriteId, tile - 1), 7 * TILE_SIZE_4BPP);
+        if (DwHpbox_TextWidth(text) <= 6 * 8)
+            DwHpbox_DrawOutlined(healthboxSpriteId, tile, text, 6);
+        else // nombres largos: empiezan un tile antes
+            DwHpbox_DrawOutlined(healthboxSpriteId, tile - 1, text, 7);
+        return;
+    }
+
     //  Don't assume that healthbox sprites don't have data in the fields used for sprite printing
     //  and set up temporary values with what's needed
     s16 savedValue1 = gSprites[healthboxSpriteId].data[1];
@@ -1874,6 +2106,20 @@ static void UpdateStatusIconInHealthbox(u8 healthboxSpriteId)
     battler = gSprites[healthboxSpriteId].hMain_Battler;
     healthBarSpriteId = gSprites[healthboxSpriteId].hMain_HealthBarSpriteId;
     status = GetMonData(GetBattlerMon(battler), MON_DATA_STATUS);
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
+    {
+        // DW: iconos de estado propios del hack, con sus colores (sin tocar la paleta).
+        if (!IsOnPlayerSide(battler))
+            DwHpbox_DrawAilment(healthboxSpriteId, DW_AILMENT_TILE_OPPONENT, status, TRUE);
+        else if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_SINGLES)
+            DwHpbox_DrawAilment(healthboxSpriteId, DW_AILMENT_TILE_SINGLES_PLAYER, status, FALSE);
+        else
+            DwHpbox_DrawAilment(healthboxSpriteId, DW_AILMENT_TILE_DOUBLES_PLAYER, status, TRUE);
+        TryAddPokeballIconToHealthbox(healthboxSpriteId, !(status & STATUS1_ANY));
+        return;
+    }
+
     if (IsOnPlayerSide(battler))
     {
         switch (GetBattlerCoordsIndex(battler))

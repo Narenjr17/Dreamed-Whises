@@ -1570,6 +1570,10 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
+    u16 overrideGfx = VarGet(VAR_PLAYER_GFX_OVERRIDE);
+
+    if (state == PLAYER_AVATAR_STATE_NORMAL && overrideGfx != 0 && overrideGfx < OBJ_EVENT_GFX_VARS)
+        return overrideGfx;
     return sPlayerAvatarGfxIds[state][gender];
 }
 
@@ -1590,6 +1594,9 @@ u16 GetPlayerAvatarGraphicsIdByStateId(u8 state)
 
 enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
 {
+    if (gfxId != 0 && gfxId == VarGet(VAR_PLAYER_GFX_OVERRIDE))
+        return gSaveBlock2Ptr->playerGender;
+
     switch (gfxId)
     {
     case OBJ_EVENT_GFX_MAY_NORMAL:
@@ -1668,6 +1675,9 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 {
     u8 i;
 
+    if (graphicsId != 0 && graphicsId == VarGet(VAR_PLAYER_GFX_OVERRIDE))
+        return PLAYER_AVATAR_FLAG_ON_FOOT;
+
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gender][i].graphicsId == graphicsId)
@@ -1680,6 +1690,9 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
 {
     u8 i;
     u8 flags = gPlayerAvatar.flags;
+
+    if (flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+        return GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL);
 
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
@@ -2250,4 +2263,15 @@ bool8 ObjectMovingOnRockStairs(struct ObjectEvent *objectEvent, enum Direction d
     #else
         return FALSE;
     #endif
+}
+
+// Special: redraw the player with the current on-foot sprite (see VAR_PLAYER_GFX_OVERRIDE).
+void UpdatePlayerAvatarGfx(void)
+{
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ON_FOOT))
+    {
+        struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+        ObjectEventSetGraphicsId(player, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_NORMAL));
+        ObjectEventTurn(player, player->facingDirection);
+    }
 }

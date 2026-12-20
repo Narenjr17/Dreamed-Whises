@@ -1214,7 +1214,7 @@ static const u16 sNightMusicTable[END_MUS - START_MUS] =
 
 static u16 GetNightMusicFromTrack(u16 track)
 {
-    if (GetTimeOfDay() != TIME_NIGHT)
+    if (GetTimeOfDay() != TIME_NIGHT || track < START_MUS || track >= END_MUS)
         return track;
     if (sNightMusicTable[track - START_MUS] >= START_MUS && sNightMusicTable[track - START_MUS] <= END_MUS)
         return sNightMusicTable[track - START_MUS];
@@ -1698,12 +1698,47 @@ const struct BlendSettings gTimeOfDayBlend[] =
 
 #define MORNING_HOUR_MIDDLE (MORNING_HOUR_BEGIN + ((MORNING_HOUR_END - MORNING_HOUR_BEGIN) / 2))
 
+// Dreamed Wishes: if VAR_TIME_OF_DAY_OVERRIDE is set, pretend it is a time fully inside the chosen
+// part of the day. Only the apparent time of day changes; the real clock (gLocalTime) is untouched.
+static void ApplyForcedTimeOfDay(s32 *hours, s32 *minutes)
+{
+    switch (VarGet(VAR_TIME_OF_DAY_OVERRIDE))
+    {
+    case TIME_MORNING + 1:
+        *hours = MORNING_HOUR_MIDDLE; // start of morning->day: full morning tint
+        *minutes = 0;
+        break;
+    case TIME_DAY + 1:
+        *hours = 12;
+        *minutes = 0;
+        break;
+    case TIME_EVENING + 1:
+        if (EVENING_HOUR_BEGIN != EVENING_HOUR_END)
+        {
+            *hours = (EVENING_HOUR_END + HOURS_PER_DAY - 1) % HOURS_PER_DAY; // end of evening: full evening tint
+            *minutes = MINUTES_PER_HOUR - 1;
+        }
+        else // this time-of-day config has no evening: use the dusk transition instead
+        {
+            *hours = NIGHT_HOUR_BEGIN;
+            *minutes = MINUTES_PER_HOUR / 2;
+        }
+        break;
+    case TIME_NIGHT + 1:
+        *hours = (NIGHT_HOUR_BEGIN + 2) % HOURS_PER_DAY; // past the dusk transition: full night tint
+        *minutes = 0;
+        break;
+    }
+}
+
 void UpdateTimeOfDay(bool32 updateBlend)
 {
     s32 hours, minutes;
     RtcCalcLocalTime();
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
+    if (!sHoursOverride)
+        ApplyForcedTimeOfDay(&hours, &minutes);
 
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {
@@ -1938,7 +1973,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || NEW_GAME_SKIP_INTRO)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
@@ -3828,6 +3863,12 @@ static void DestroyItemIconSprite(void)
     FreeSpritePaletteByTag(ITEM_TAG);
     FreeSpriteOamMatrix(&gSprites[sItemIconSpriteId]);
     DestroySprite(&gSprites[sItemIconSpriteId]);
+}
+
+// Special: re-evaluate the time of day (and its tint) on the next frame, e.g. after changing VAR_TIME_OF_DAY_OVERRIDE.
+void RefreshTimeOfDay(void)
+{
+    gTimeUpdateCounter = 0;
 }
 
 // returns old sHoursOverride

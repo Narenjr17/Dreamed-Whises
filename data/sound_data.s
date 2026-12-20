@@ -13,5 +13,6 @@
 	.include "sound/music_player_table.inc"
 	.include "sound/song_table.inc"
 	.include "sound/direct_sound_data.inc"
+	.include "sound/songs/dw/mus_dw_mundo_distorsion.s"
 
 	.align 2
